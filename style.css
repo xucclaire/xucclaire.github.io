@@ -102,3 +102,26 @@ footer { text-align: center; padding: 3rem 1rem; color: var(--rose); border-top:
 section > ul { padding-left: 1.2rem; }
 section > ul li { padding: .35rem 0; }
 .card p:last-child { margin-bottom: 0; }
+
+/* Art portfolio */
+.tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0; }
+.tabs button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: .55rem 1.2rem; border-radius: 999px;
+  background: transparent; color: var(--lavender); border: 1.5px solid var(--lavender);
+}
+.tabs button span { opacity: .7; font-weight: 400; margin-left: .3rem; }
+.tabs button:hover { color: var(--peach); border-color: var(--peach); }
+.tabs button[aria-selected="true"] { background: var(--lavender); color: var(--bg); }
+.tabs button:focus-visible { outline: 2px solid var(--peach); outline-offset: 3px; }
+[role="tabpanel"][hidden] { display: none; }
+.art-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.art-item { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); }
+.art-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.art-item:hover img { transform: scale(1.05); }
+.empty { color: var(--rose); }
+#lightbox { background: transparent; border: 0; padding: 0; max-width: 95vw; max-height: 95vh; }
+#lightbox::backdrop { background: rgba(24, 25, 28, .94); }
+#lightbox img { max-width: 95vw; max-height: 90vh; display: block; border-radius: 6px; }
+#lightbox button { position: fixed; top: 1rem; right: 1.5rem; font-size: 2.5rem; line-height: 1; background: none; border: 0; color: var(--text); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .art-item img { transition: none; } }

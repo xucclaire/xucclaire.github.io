@@ -32,6 +32,50 @@ for part in parts:
         out += '<div class="grid">' + "".join(items) + "</div>"
     sections.append(f'<section id="{sid}"><h2>{html.escape(title)}</h2>{out}</section>')
 
+ART = [
+    ("still-life", "Still Life Drawings"),
+    ("colored-works", "Colored Works"),
+    ("portraits", "Portraits"),
+]
+IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+
+def art_section():
+    tabs, panels = [], []
+    for i, (folder, label) in enumerate(ART):
+        files = sorted(
+            (f for f in Path("assets/art", folder).glob("*") if f.suffix.lower() in IMG_EXT),
+            key=lambda f: f.name.lower(),
+        )
+        sel = "true" if i == 0 else "false"
+        tabs.append(
+            f'<button role="tab" id="tab-{folder}" aria-controls="panel-{folder}" '
+            f'aria-selected="{sel}">{label} <span>{len(files)}</span></button>'
+        )
+        if files:
+            figs = "".join(
+                f'<a href="{f.as_posix()}" class="art-item"><img src="{f.as_posix()}" '
+                f'alt="{html.escape(re.sub(r"[-_]+", " ", f.stem))}" loading="lazy"></a>'
+                for f in files
+            )
+        else:
+            figs = '<p class="empty">Coming soon.</p>'
+        hidden = "" if i == 0 else " hidden"
+        panels.append(
+            f'<div role="tabpanel" id="panel-{folder}" aria-labelledby="tab-{folder}"{hidden}>'
+            f'<div class="art-grid">{figs}</div></div>'
+        )
+    return (
+        '<section id="art"><h2>Art Portfolio</h2>'
+        "<p>Still life drawings, colored works, and portraits.</p>"
+        f'<div class="tabs" role="tablist">{"".join(tabs)}</div>{"".join(panels)}</section>'
+    )
+
+nav.append('<a href="#art">Art</a>')
+# Place the art section right after Portfolio (or at the end if there is none).
+idx = next((i + 1 for i, sec in enumerate(sections) if 'id="portfolio"' in sec), len(sections))
+nav.insert(idx, nav.pop())
+sections.insert(idx, art_section())
+
 hero = (
     '<section id="home" class="hero"><p class="eyebrow">Hi there, I\'m</p>'
     f"<h1>{html.escape(name)}</h1>{render(intro_body)}</section>"
@@ -46,7 +90,8 @@ out = Path("_site")
 shutil.rmtree(out, ignore_errors=True)
 out.mkdir()
 (out / "index.html").write_text(page, encoding="utf-8")
-shutil.copy("style.css", out / "style.css")
+for f in ("style.css", "site.js"):
+    shutil.copy(f, out / f)
 for extra in ("CNAME", "assets"):
     p = Path(extra)
     if p.is_dir():
