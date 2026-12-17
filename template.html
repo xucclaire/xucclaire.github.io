@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="Claire Xu, undergraduate student at Carnegie Mellon University. Projects and blog.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home">Claire Xu</a>
+    <nav>{{nav}}</nav>
+  </header>
+
+  <main>
+{{content}}
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Claire Xu</p>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
