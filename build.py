@@ -2,6 +2,7 @@
 import html, re, shutil
 from pathlib import Path
 import markdown
+from PIL import Image, ImageOps
 
 md = Path("README.md").read_text(encoding="utf-8")
 render = lambda s: markdown.markdown(s, extensions=["extra", "sane_lists"])
@@ -39,13 +40,28 @@ ART = [
 ]
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 
+def web_paths(f):
+    """Web paths (full, thumb) for an original image; both are written as JPEGs."""
+    base = f"assets/art/{f.parent.name}"
+    return f"{base}/{f.stem}.jpg", f"{base}/thumbs/{f.stem}.jpg"
+
+def save_resized(src, dest, max_side, quality):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        im.thumbnail((max_side, max_side))
+        im.save(dest, "JPEG", quality=quality, optimize=True, progressive=True)
+
+def art_files(folder):
+    return sorted(
+        (f for f in Path("assets/art", folder).glob("*") if f.suffix.lower() in IMG_EXT),
+        key=lambda f: f.name.lower(),
+    )
+
 def art_section():
     tabs, panels = [], []
     for i, (folder, label) in enumerate(ART):
-        files = sorted(
-            (f for f in Path("assets/art", folder).glob("*") if f.suffix.lower() in IMG_EXT),
-            key=lambda f: f.name.lower(),
-        )
+        files = art_files(folder)
         sel = "true" if i == 0 else "false"
         tabs.append(
             f'<button role="tab" id="tab-{folder}" aria-controls="panel-{folder}" '
@@ -53,7 +69,7 @@ def art_section():
         )
         if files:
             figs = "".join(
-                f'<a href="{f.as_posix()}" class="art-item"><img src="{f.as_posix()}" '
+                f'<a href="{web_paths(f)[0]}" class="art-item"><img src="{web_paths(f)[1]}" '
                 f'alt="{html.escape(re.sub(r"[-_]+", " ", f.stem))}" loading="lazy"></a>'
                 for f in files
             )
@@ -92,9 +108,11 @@ out.mkdir()
 (out / "index.html").write_text(page, encoding="utf-8")
 for f in ("style.css", "site.js"):
     shutil.copy(f, out / f)
-for extra in ("CNAME", "assets"):
-    p = Path(extra)
-    if p.is_dir():
-        shutil.copytree(p, out / extra)
-    elif p.exists():
-        shutil.copy(p, out / extra)
+for folder, _ in ART:
+    for f in art_files(folder):
+        full, thumb = web_paths(f)
+        save_resized(f, out / full, 2000, 85)
+        save_resized(f, out / thumb, 700, 80)
+cname = Path("CNAME")
+if cname.exists():
+    shutil.copy(cname, out / "CNAME")
