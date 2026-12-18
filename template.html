@@ -8,24 +8,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{{root}}style.css">
 </head>
 <body>
   <div class="sky" aria-hidden="true"><span class="shooting-star"></span></div>
   <header class="site-header">
-    <a class="logo" href="#home"><span class="star" aria-hidden="true"></span>Claire Xu</a>
-    <nav>{{nav}}</nav>
+    <a class="logo" href="{{root}}index.html#home"><span class="star" aria-hidden="true"></span>Claire Xu</a>
+    <nav aria-label="Main">{{nav}}</nav>
   </header>
-
+  <nav class="rail" aria-label="Sections">{{rail}}</nav>
   <main>
 {{content}}
   </main>
-
   <footer>
     <p><span class="star" aria-hidden="true"></span> &copy; <span id="year"></span> Claire Xu <span class="star" aria-hidden="true"></span></p>
   </footer>
   <dialog id="lightbox"><img alt=""><button aria-label="Close">&times;</button></dialog>
-  <script src="site.js"></script>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="{{root}}site.js"></script>
 </body>
 </html>

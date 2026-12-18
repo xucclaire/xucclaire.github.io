@@ -14,7 +14,7 @@ A selection of my work. Explore my projects to learn more about what I do.
 
 One or two sentences about what you built and how.
 
-[View project →](#)
+[View project →](projects/example-project.md)
 
 ### Another project
 
