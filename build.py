@@ -93,7 +93,10 @@ nav.insert(idx, nav.pop())
 sections.insert(idx, art_section())
 
 hero = (
-    '<section id="home" class="hero"><p class="eyebrow">Hi there, I\'m</p>'
+    '<section id="home" class="hero">'
+    '<div class="orbit" aria-hidden="true"><span class="star big"></span><span class="star small"></span>'
+    '<span class="star tiny"></span></div>'
+    '<p class="eyebrow"><span class="star" aria-hidden="true"></span> Hi there, I\'m</p>'
     f"<h1>{html.escape(name)}</h1>{render(intro_body)}</section>"
 )
 
